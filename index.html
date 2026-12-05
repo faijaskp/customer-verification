@@ -145,8 +145,41 @@ async function openScan(){scanModal.hidden=false;scanVideo.style.display="block"
 window.openIdScanner=openScan;$("scanId").addEventListener("click",openScan);$("closeScan").addEventListener("click",closeScan);$("choosePhoto").addEventListener("click",()=>$("idPhotoInput").click());$("idPhotoInput").addEventListener("change",e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith("image/")){$("scanStatus").textContent="Please choose an image file.";return}const reader=new FileReader();reader.onload=()=>{scanImage=reader.result;$("scanVideo").style.display="none";$("readId").disabled=false;$("scanStatus").textContent="Photo loaded. Tap Read Details.";};reader.onerror=()=>{$("scanStatus").textContent="Could not open that photo. Please try again.";};reader.readAsDataURL(file);});
 $("captureId").addEventListener("click",()=>{if(!scanVideo.videoWidth){$("scanStatus").textContent="Camera is not ready yet.";return}scanCanvas.width=scanVideo.videoWidth;scanCanvas.height=scanVideo.videoHeight;const ctx=scanCanvas.getContext("2d");ctx.drawImage(scanVideo,0,0);scanImage=scanCanvas.toDataURL("image/jpeg",.92);$("readId").disabled=false;$("scanStatus").textContent="Card captured. Tap Read Details.";});
 async function loadTesseract(){if(window.Tesseract)return window.Tesseract;return await new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=()=>resolve(window.Tesseract);s.onerror=()=>reject(new Error("Could not load the text reader. Check your internet connection and try again."));document.head.appendChild(s)})}
-function guessEidDigits(text){const clean=text.replace(/[^0-9]/g," ");const matches=[...clean.matchAll(/\b784\s*\d{4}\s*\d{7}\s*\d\b/g)];if(matches.length){const digits=matches[0][0].replace(/\D/g,"");return digits.slice(-4)}const all=[...text.matchAll(/\d{4,}/g)].map(m=>m[0]);const id=all.find(x=>x.startsWith("784"));return id?id.slice(-4):(all.sort((a,b)=>b.length-a.length)[0]||"").slice(-4)}
-function guessName(text){const lines=text.split(/\r?\n/).map(x=>x.replace(/[|_]/g," ").replace(/\s+/g," ").trim()).filter(Boolean);let idx=lines.findIndex(x=>/\bname\b/i.test(x));if(idx>=0){const inline=lines[idx].replace(/^.*?\bname\b\s*[:：-]?\s*/i,"").trim();if(inline.length>2&&!/card|holder/i.test(inline))return inline;for(let i=idx+1;i<Math.min(idx+4,lines.length);i++)if(/[A-Za-z]{2,}/.test(lines[i])&&!/arabic|united|emirates|identity|card|holder/i.test(lines[i]))return lines[i]}const candidates=lines.filter(x=>/^[A-Za-z][A-Za-z .'-]{5,}$/.test(x)&&!/(united arab|emirates|identity|card|nationality|date|birth|expiry|signature|male|female)/i.test(x));return candidates.sort((a,b)=>b.length-a.length)[0]||""}
+function guessEidDigits(text){
+  // Prefer the number printed beside the Emirates ID "ID Number" label.
+  const lines=text.split(/\\r?\\n/).map(x=>x.replace(/[^A-Za-z0-9\\s-]/g," ").replace(/\\s+/g," ").trim()).filter(Boolean);
+  const fullId=/784[\\s-]*\\d{4}[\\s-]*\\d{7}[\\s-]*\\d/;
+  const idLine=lines.findIndex(x=>/id\\s*number|identity\\s*(?:no|number)/i.test(x));
+  const candidates=[];
+  if(idLine>=0){
+    for(let i=idLine;i<Math.min(idLine+3,lines.length);i++){
+      const m=lines[i].match(fullId);
+      if(m)candidates.push(m[0]);
+      if(i===idLine){
+        const after=lines[i].replace(/^.*?(?:id\\s*number|identity\\s*(?:no|number))/i,"");
+        const nearby=after.match(fullId);
+        if(nearby)candidates.unshift(nearby[0]);
+      }
+    }
+  }
+  if(!candidates.length){const m=text.match(fullId);if(m)candidates.push(m[0]);}
+  if(candidates.length){const digits=candidates[0].replace(/\\D/g,"");return digits.slice(-4)}
+  return "";
+}
+function guessName(text){
+  // Read the value printed beside "Name" first, then the next nearby text line.
+  const lines=text.split(/\\r?\\n/).map(x=>x.replace(/[|_]/g," ").replace(/\\s+/g," ").trim()).filter(Boolean);
+  const idx=lines.findIndex(x=>/\\bname\\b/i.test(x));
+  if(idx>=0){
+    const inline=lines[idx].replace(/^.*?\\bname\\b\\s*[:：-]?\\s*/i,"").trim();
+    if(/^[A-Za-z][A-Za-z .'-]{2,}$/.test(inline)&&!/card|holder|nationality|date/i.test(inline))return inline;
+    for(let i=idx+1;i<Math.min(idx+4,lines.length);i++){
+      const candidate=lines[i].replace(/^.*?\\bname\\b\\s*[:：-]?\\s*/i,"").trim();
+      if(/^[A-Za-z][A-Za-z .'-]{2,}$/.test(candidate)&&!/(united arab|emirates|identity|card|holder|nationality|date|birth|expiry)/i.test(candidate))return candidate;
+    }
+  }
+  return "";
+}
 $("readId").addEventListener("click",async()=>{if(!scanImage)return;$("readId").disabled=true;$("scanStatus").textContent="Reading card text… This may take a little time.";try{const T=await loadTesseract();const result=await T.recognize(scanImage,"eng");const text=result.data.text||"";$("scanName").value=guessName(text);$("scanDigits").value=guessEidDigits(text);$("scanResult").hidden=false;$("scanStatus").textContent="Text reading complete. Please check and correct the details.";if(!$("scanName").value||!/^\d{4}$/.test($("scanDigits").value))$("scanStatus").textContent="Some details could not be read clearly. Enter them manually after checking the card.";}catch(e){$("scanStatus").textContent=e.message||"Could not read the card. Please try again or enter details manually."}finally{$("readId").disabled=false}});
 $("useScan").addEventListener("click",()=>{const name=$("scanName").value.trim(),digits=$("scanDigits").value.trim();if(!name||!/^\d{4}$/.test(digits)){$("scanStatus").textContent="Enter the customer name and exactly 4 ID digits.";return} $("customerName").value=name;$("eid").value=digits;$("customerName").classList.remove("invalid");$("eid").classList.remove("invalid");closeScan();$("status").textContent="Customer name and EID digits filled. Please verify them.";});
 scanModal.addEventListener("click",e=>{if(e.target===scanModal)closeScan()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!scanModal.hidden)closeScan()});
