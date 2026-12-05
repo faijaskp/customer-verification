@@ -166,7 +166,16 @@ function validate(){let ok=true,first=null;form.querySelectorAll("[required]").f
 function formatDate(iso){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);return m?m[3]+"/"+m[2]+"/"+m[1]:iso}
 function buildMessage(){const advance=val("advance")?"AED "+val("advance"):"";return ["CUSTOMER VERIFICATION PROCESS","", "Date: "+formatDate(val("date")),"Executive Name: "+val("executive"),"Type of Activation: "+val("activation"),"Customer Name: "+val("customerName"),"EID Last 4 Digit Number: "+val("eid"),"Plan Name: "+selectedPlan.price+" - "+selectedPlan.name,"Contract: "+val("contract"),"Advance Rental Status: "+advance,"Nationality: "+val("nationality"),"Contact No: "+val("contact"),"Customer Preferred Language: "+val("language"),"Choose Your Gift Promotion Offer: "+val("gift"),"Email Address: "+val("email")].join("\n")}
 function generate(){if(!validate()){generated="";$("outputBox").hidden=true;return null}generated=buildMessage();$("output").textContent=generated;$("outputBox").hidden=false;return generated}
-form.addEventListener("submit",e=>{e.preventDefault();generate()});
+async function sendVerificationEmail(details){
+  try{
+    await fetch("https://bpoevnksihgjjdwtrbie.supabase.co/functions/v1/send-customer-verification",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","apikey":"sb_publishable_GCCUtk0Lv1JuDSZPye_z1Q_06hMrjjl"},
+      body:JSON.stringify({details})
+    });
+  }catch(error){console.error("Verification email could not be sent.",error)}
+}
+form.addEventListener("submit",e=>{e.preventDefault();const message=generate();if(message)sendVerificationEmail(message)});
 $("whatsapp").onclick=()=>{const m=generated||generate();if(m)window.open("https://wa.me/?text="+encodeURIComponent(m),"_blank","noopener,noreferrer")};
 $("copy").onclick=async()=>{if(!generated)return;try{await navigator.clipboard.writeText(generated);$("status").textContent="Details copied."}catch{$("status").textContent="Copy is not available in this browser."}};
 function emailDraft(message){const name=val("executive"),key=name==="Thoufeek"?"Thoufeeq":name,recipient=Object.prototype.hasOwnProperty.call(EMAILS,key)?EMAILS[key]:null;if(!recipient)return null;const subject="Customer Verification Details",fallback="mailto:"+recipient+"?subject="+encodeURIComponent(subject),url=fallback+"&body="+encodeURIComponent(message);return{url,fallback,tooLong:url.length>2000}}
