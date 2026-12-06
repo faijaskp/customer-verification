@@ -34,107 +34,110 @@
 const EXECUTIVES=["Shafeeq Rahman","Janaka","Azharudheen","Askar Sadiq","Asem","Sajad","Ashiq","Safvan","Gokul","Shamseena","Ameen","Thoufeeq","Maneesh","Suhail","Ajmal","Sajin"];
 const EMAILS={"Ashiq":"muhammadhaashique@gmail.com","Shamseena":"shamsifaizal2001@gmail.com","Gokul":"kainoorgokul0101@gmail.com","Safvan":"safvanseven@gmail.com","Askar Sadiq":"ashkarmsadiq@gmail.com","Asem":"asem.helaly34@gmail.com","Maneesh":"maneeshmanoharan967@gmail.com","Shafeeq Rahman":"s4shefi@gmail.com","Thoufeeq":"thoufeekhtk@gmail.com","Azharudheen":"asarudheen1122@gmail.com","Janaka":"janakasadunbandara19@gmail.com","Sajad":"sajadparavakkal72@gmail.com","Ajmal":"ashkar436@gmail.com","Sajin":"sajinkavi573@gmail.com","Ameen":"alameenburhan2003@gmail.com","Suhail":"masterchuke@gmail.com"};
 const NATIONALITIES="American Samoa|Andorra|Angola|Anguilla|Antigua And Barbuda|Argentina|Armenia|Aruba|Australia|Austria|Azerbaijan|Bahamas|Bahrain|Bangladesh|Barbados|Belgium|Belize|Benin|Bermuda|Bhutan|Bolivia|Bosnia and Herzegovina|Botswana|Brazil|British Virgin Islands|Brunei|Bulgaria|Cambodia|Canada|Cape Verde|Cayman Islands|Chile|China|Colombia|Costa Rica|Croatia|Cyprus|Czech Republic|Denmark|Djibouti|Dominica|Dominican Republic|East Timor|Ecuador|Egypt|El Salvador|Eritrea|Estonia|Ethiopia|Faroe Islands|Fiji|France|French Guiana|French Polynesia|Georgia|Germany|Ghana|Gibraltar|Greece|Greenland|Grenada|Guadeloupe|Guam|Guatemala|Guyana|Haiti|Honduras|Hong Kong|Hungary|Iceland|India|Indonesia|Iran|Iraq|Ireland|Italy|Jamaica|Japan|Jordan|Kazakhstan|Kenya|Kuwait|Kyrgyzstan|Laos|Latvia|Lebanon|Libya|Liechtenstein|Lithuania|Luxembourg|Macau|Malaysia|Malta|Mariana Islands|Marshall Islands|Martinique|Mauritius|Mayotte|Mexico|Moldova|Mongolia|Montserrat|Mozambique|Myanmar|Namibia|Nepal|Netherlands|Netherlands Antilles|New Caledonia|New Zealand|Nicaragua|Niger|Nigeria|Norway|Oman|Pakistan|Palau|Palestine|Panama|Paraguay|Peru|Philippines|Poland|Portugal|Puerto Rico|Qatar|Reunion|Romania|Russia|Rwanda|Saint Kitts and Nevis|Saint Lucia|Saint Pierre and Miquelon|Saint Vincent and the Grenadines|Saudi Arabia|Senegal|Singapore|Slovakia|South Africa|South Korea|South Sudan|Spain|Sri Lanka|Sudan|Suriname|Swaziland|Sweden|Switzerland|Taiwan|Tajikistan|Tanzania|Thailand|Togo|Trinidad and Tobago|Turkey|Turkmenistan|Turks and Caicos Islands|U.S. Virgin Islands|Uganda|Ukraine|United Kingdom|United States|Uruguay|Uzbekistan|Venezuela|Vietnam|Yemen".split("|");
-const RAW_PLANS=`425 - Freedom Live 425 - Loc Mnts
-425 - Freedom Live 425 - Flexi
-650 - Freedom Live 650 - Flexi - 12 M Contract
-650 - Freedom Live 650 - Loc Mnts - 12 M Contract
-750 - Freedom Live 750 - Flexi
-750 - Freedom Live 750 - Loc Mnts
-500 - New Freedom 500 Data Gold - Loc Mnts
-375 - New Freedom 375 - Flexi
-375 - New Freedom 375 - Loc Mnts
-425 - New Freedom 425 - Loc Mnts
-425 - New Freedom 425 - Flexi
-375 - Freedom Live 375 - Loc Mnts - 12 M Contract
-1000 - Platinum Postpaid Plan - 1000 Flexible Minutes
-1350 - Freedom Live 1350 - Flexi
-1350 - Freedom Live 1350 - Loc Mnts
-1250 - Freedom Live 1250 - Loc Mnts - 12 M Contract
-1250 - Freedom Live 1250 - Flexi - 12 M Contract
-150 - New Postpaid Yearly Plan 150 A - Flexi Min
-150 - New Postpaid Yearly Plan 150 B - Loc Min
-250 - New Postpaid Yearly Plan 250 - Loc Min
-Other - New Postpaid My Data Plan Yearly Pack
-500 - New Freedom 500 Data Gold - Flexi Mnts
-375 - Freedom Live 375 - Flexi - 12 M Contract
-275 - Freedom Live 275 - Loc Mnts - 12 M Contract
-250 - Freedom Plan 250 - Flexi
-250 - Freedom Plan 250 - Local
-275 - Freedom Plan 275 - Flexi - 12 M Contract
-275 - Freedom Plan 275 - Local - 12 M Contract
-300 - Freedom Plan 300 - Flexi
-300 - Freedom Plan 300 - Local
-600 - Freedom Plan 600 - Flexi
-3500 - Gold Postpaid Plan - VIP - 3500 Flexible Minutes
-Other - Gold Postpaid Plan - VIP - Unlimited Local
-Other - New Postpaid My Data Plan Yearly Pack 50GB
-450 - Etisalat Postpaid Smart Plan 3 - 450 Rental
-1000 - Etisalat Smart Plan 1000
-150 - Etisalat Smart Plan 150
-250 - Etisalat Smart Plan 250
-100 - Freedom Plan 100 - Flexi - 12 M Contract
-100 - Freedom Plan 100 - Local - 12 M Contract
-125 - Freedom Plan 125 - Flexi
-125 - Freedom Plan 125 - Local
-175 - Freedom Plan 175 - Flexi - 12 M Contract
-175 - Freedom Plan 175 - Local - 12 M Contract
-200 - Freedom Plan 200 - Flexi
-200 - Freedom Plan 200 - Local
-225 - Freedom Plan 225 - Local - 12 M Contract
-600 - New Freedom 600 - Unlimited - 12 M Contract
-700 - New Freedom 700 - Unlimited
-229 - HW 5G - 229
-299 - HW 5G - 299
-1500 - Emirati Freedom 1500 - 12 M Contract
-250 - Emirati Freedom 250 - 12 M Contract
+const RAW_PLANS=`125 - Freedom Live 125 Flexi minutes 12 months commitment
+125 - Freedom Live 125 Local minutes 12 months commitment
+150 - Freedom Live 150 Flexi minutes
+150 - Freedom Live 150 Local minutes
+225 - Freedom Live 225 Flexi minutes 12 months commitment
+225 - Freedom Live 225 Local minutes 12 months commitment
+250 - Freedom Live 250 Flexi
+250 - Freedom Live 250 Local
+1200 - New Freedom 1200 unlimited 12 months commitment
+125 - New Freedom 125 Flexi minutes 12 months commitment
+125 - New Freedom 125 Local minutes 12 months commitment
+1300 - New Freedom 1300 unlimited
+150 - New Freedom 150 Flexi minutes
+150 - New Freedom 150 Local minutes
+200 - New Freedom 200 Flexi minutes 12 months commitment
+200 - New Freedom 200 Local minutes 12 months commitment
+225 - New Freedom 225 Flexi minutes
+225 - New Freedom 225 Local minutes
+250 - New Freedom 250 Non-Stop Data - Flexi Minutes 12 months commitment
+250 - New Freedom 250 Non-Stop Data - Local Minutes 12 months commitment
+260 - New Freedom 260 - Flexi minutes 12 months commitment
+260 - New Freedom 260 - Local minutes 12 months commitment
+275 - New Freedom 275 Non-Stop Data - Flexi Minutes
+275 - New Freedom 275 Non-Stop Data - Local Minutes
+300 - New Freedom 300 - Flexi minutes
+325 - New Freedom 325 Flexi minutes 12 months commitment
+325 - New Freedom 325 Local minutes 12 months commitment
+325 - New Freedom 325 Non-Stop data - Flexi minutes 12
+325 - New Freedom 325 Non-Stop data - Flexi minutes 12 months commitment
+325 - New Freedom 325 Non-Stop data - Local minutes 12
+325 - New Freedom 325 Non-Stop data - Local minutes 12 months commitment
+375 - New Freedom 375 Flexi minutes
+375 - New Freedom 375 Local minutes
+375 - New Freedom 375 Non-Stop data - Flexi minutes
+375 - New Freedom 375 Non-Stop data - Local
+500 - New Freedom 500 Data -Flexi minutes- 12 months commitment
+500 - New Freedom 500 Data -Local minutes-12 months commitment
+500 - New Freedom 500 Non-Stop Data - Flexi Minutes 12 months commitment
+500 - New Freedom 500 Non-Stop Data - Local Minutes 12 months commitment
+600 - New Freedom 600 Non-Stop Data - Flexi Minutes
+600 - New Freedom 600 Non-Stop data - Local minutes
+600 - New Freedom 600 unlimited 12 months commitment
+700 - New Freedom 700 unlimited
+229 - Home Wireless 5G - 229
+299 - Home Wireless 5G - 299
+1500 - Emirati Freedom 1500 -12 Months contract
+250 - Emirati Freedom 250 - 12 Months contract
 275 - Emirati Freedom 275
-400 - Emirati Freedom 400 - 12 M Contract
+400 - Emirati Freedom 400 - 12 Months contract
 450 - Emirati Freedom 450
-750 - Emirati Freedom 750 - 12 M Contract
+750 - Emirati Freedom 750 - 12 Months contract
 1000 - Etisalat Emirati Plan 1000
 150 - Etisalat Emirati Plan 150
 250 - Etisalat Emirati Plan 250
-450 - Etisalat Postpaid Emirati Plan 3 - 450 Rental
-325 - New Freedom 325 - Flexi
-325 - New Freedom 325 - Loc Mnts - 12 M Contract
-375 - New Freedom 375 - Flexi Mnts
-375 - New Freedom 375 - NSData - Flexi Mnts
-375 - New Freedom 375 - NSData - Loc Mnts
-500 - New Freedom 500 - Flexi Mnts - 12 M Contract
-500 - New Freedom 500 - Loc Mnts - 12 M Contract
-500 - New Freedom 500 - NSData - Flexi Mnts
-500 - New Freedom 500 - NSData - Loc Mnts
-600 - New Freedom 600 - NSData - Flexi Mnts
-600 - New Freedom 600 - NSData - Loc Mnts
-200 - New Freedom 200 - Flexi Mnts - 12 M Contract
-200 - New Freedom 200 - Loc Mnts - 12 M Contract
-225 - New Freedom 225 - Flexi Mnts
-225 - New Freedom 225 - Loc Mnts
-250 - New Freedom 250 - NSData - Flexi Mnts
-250 - New Freedom 250 - NSData - Loc Mnts
-250 - New Freedom 250 - NSData - Loc Mnts - 12 M Contract
-250 - New Freedom 250 - NSData - Flexi Mnts - 12 M Contract
-260 - New Freedom 260 - Flexi Mnts - 12 M Contract
-260 - New Freedom 260 - Loc Mnts - 12 M Contract
-275 - New Freedom 275 - NSData - Flexi Mnts
-275 - New Freedom 275 - NSData - Loc Mnts
-300 - New Freedom 300 - Flexi Mnts
-325 - New Freedom 325 - Flexi Mnts - 12 M Contract
-325 - New Freedom 325 - NSData - Flexi Mnts - 12 M Contract
-125 - Freedom Live 125 - Flexi Mnts - 12 M Contract
-125 - Freedom Live 125 - Loc Mnts - 12 M Contract
-150 - Freedom Live 150 - Flexi Mnts
-150 - Freedom Live 150 - Loc Mnts
-225 - Freedom Live 225 - Flexi Mnts - 12 M Contract
-225 - Freedom Live 225 - Loc Mnts - 12 M Contract
-250 - Freedom Live 250 - Flexi
-250 - Freedom Live 250 - Loc Mnts
-1200 - New Freedom 1200 - Unlimited - 12 M Contract
-125 - New Freedom 125 - Flexi Mnts - 12 M Contract
-125 - New Freedom 125 - Loc Mnts - 12 M Contract
-1300 - New Freedom 1300 - Unlimited
-150 - New Freedom 150 - Flexi Mnts
-150 - New Freedom 150 - Loc Mnts`;
+450 - Etisalat Postpaid Emirati Plan 3 with 450 Rental
+450 - Etisalat Postpaid Smart Plan 3 with 450 Rental
+1000 - Etisalat Smart Plan 1000
+150 - Etisalat Smart Plan 150
+250 - Etisalat Smart Plan 250
+100 - Freedom Plan 100 - Flexi Plan - 12 Months Contract
+100 - Freedom Plan 100 - Local Plan - 12 Months Contract
+125 - Freedom plan 125 - Flexi Plan
+125 - Freedom plan 125 - Local Plan
+175 - Freedom Plan 175 - Flexi Plan - 12 Months Contract
+175 - Freedom Plan 175 - Local Plan - 12 Months Contract
+200 - Freedom Plan 200 - Flexi Plan
+200 - Freedom plan 200 - Local Plan
+225 - Freedom Plan 225 - Local Plan - 12 Months Contract
+225 - Freedom plan 225 - Local Plan 12 months contract
+225 - Freedom plan 225 - Plan Flexi 12 Month(s) contract
+250 - Freedom plan 250 - Flexi Plan
+250 - Freedom Plan 250 - Local Plan
+275 - Freedom Plan 275 - Flexi Plan - 12 Months Contract
+275 - Freedom plan 275 - Flexi Plan 12 months contract
+275 - Freedom Plan 275 - Local Plan - 12 Months Contract
+275 - Freedom plan 275 - Local Plan 12 months contract
+300 - Freedom Plan 300 - Flexi Plan
+300 - Freedom plan 300 - Local Plan
+300 - Freedom plan 300 -Flexi Plan
+600 - Freedom Plan 600 - Flexi Plan
+3500 - Gold Postpaid Plan - VIP ((3,500 Flexible Minutes and 100GB) - 2 years contract
+3500 - Gold Postpaid Plan - VIP ((Unlimited Local Minutes and 100GB) - 2 years contract
+Other - New Postpaid My Data Plan Yearly Pack 50GB
+150 - New Postpaid Yearly Plan 150 A Flexi Min
+150 - New Postpaid Yearly Plan 150 B Local Min
+250 - New Postpaid Yearly Plan 250 Local Min
+Other - Package for New My Data Plan Yearly Pack 10GB for postpaid
+Other - Package for New My Data Plan Yearly Pack 20GB for postpaid
+299 - 299 Elite
+500 - New Freedom 500 Data Gold - Flexi Minutes 24 months commitment
+500 - New Freedom 500 Data Gold - Local Minutes 24 months commitment
+375 - Freedom Live 375 Flexi minutes 12 months commitment
+375 - Freedom Live 375 Local minutes 12 months commitment
+1000 - Platinum Postpaid Plan (1000 Flexible Minutes - 100 GB) - 2 Years Contract
+1350 - Freedom Live 1350 Flexi minutes
+1350 - Freedom Live 1350 Local minutes
+1250 - Freedom Live 1250 Local minutes 12 months commitment
+1250 - Freedom Live 1250 Flexi minutes 12 months commitment
+425 - Freedom Live 425 Local
+425 - Freedom Live 425 Flexi
+650 - Freedom Live 650 Flexi minutes 12 months commitment
+650 - Freedom Live 650 Local minutes 12 months commitment
+750 - Freedom Live 750 Flexi
+750 - Freedom Live 750 Local`;
 const PLANS=[...new Set(RAW_PLANS.split("\n").map(x=>x.trim()).filter(Boolean))];
 const $=id=>document.getElementById(id), form=$("form");let selectedPlan=null,generated="";
 let scanStream=null,scanImage=null;
@@ -215,7 +218,6 @@ $("whatsapp").onclick=()=>{const m=generated||generate();if(m)window.open("https
 $("copy").onclick=async()=>{if(!generated)return;try{await navigator.clipboard.writeText(generated);$("status").textContent="Details copied."}catch{$("status").textContent="Copy is not available in this browser."}};
 function emailDraft(message){const name=val("executive"),key=name==="Thoufeek"?"Thoufeeq":name,recipient=Object.prototype.hasOwnProperty.call(EMAILS,key)?EMAILS[key]:null;if(!recipient)return null;const subject="Customer Verification Details",fallback="mailto:"+recipient+"?subject="+encodeURIComponent(subject),url=fallback+"&body="+encodeURIComponent(message);return{url,fallback,tooLong:url.length>2000}}
 $("emailBtn").onclick=()=>{const pre=emailDraft("");if(!pre){$("status").textContent="No email address is mapped to this executive.";return}const m=generate();if(!m)return;const d=emailDraft(m);if(d.tooLong){$("status").textContent="Details are too long for some email apps. Copy Details and paste the complete message into the email draft.";window.location.href=d.fallback;return}window.location.href=d.url;$("status").textContent="Email draft requested; nothing is sent automatically."};
-$("clear").onclick=()=>{form.reset();
 const GOOGLE_FORM_BASE="https://docs.google.com/forms/d/e/1FAIpQLSdEaGNsMEjKqD2aoOElNmDDw8JpMpVYGHp6Hu4V8k75BHFEUA/viewform";
 const GOOGLE_ENTRY={date:"1415343849",executive:"22055252",activation:"1324060812",customerName:"1613969706",plan:"174965961",contract:"2108339504",advanceStatus:"468029553",nationality:"1045523786",contact:"598605802",language:"1456027651",gift:"189242154"};
 const GOOGLE_PLAN_OPTIONS=["Freedom Live 125 Flexi minutes 12 months commitment","Freedom Live 125 Local minutes 12 months commitment","Freedom Live 150 Flexi minutes","Freedom Live 150 Local minutes","Freedom Live 225 Flexi minutes 12 months commitment","Freedom Live 225 Local minutes 12 months commitment","Freedom Live 250 Flexi","Freedom Live 250 Local","New Freedom 1200 unlimited 12 months commitment","New Freedom 125 Flexi minutes 12 months commitment","New Freedom 125 Local minutes 12 months commitment","New Freedom 1300 unlimited","New Freedom 150 Flexi minutes","New Freedom 150 Local minutes","New Freedom 200 Flexi minutes 12 months commitment","New Freedom 200 Local minutes 12 months commitment","New Freedom 225 Flexi minutes","New Freedom 225 Local minutes","New Freedom 250 Non-Stop Data - Flexi Minutes 12 months commitment","New Freedom 250 Non-Stop Data - Local Minutes 12 months commitment","New Freedom 260 - Flexi minutes 12 months commitment","New Freedom 260 - Local minutes 12 months commitment","New Freedom 275 Non-Stop Data - Flexi Minutes","New Freedom 275 Non-Stop Data - Local Minutes","New Freedom 300 - Flexi minutes","New Freedom 325 Flexi minutes 12 months commitment","New Freedom 325 Local minutes 12 months commitment","New Freedom 325 Non-Stop data - Flexi minutes 12 months commitment","New Freedom 325 Non-Stop data - Local minutes 12 months commitment","New Freedom 375 Flexi minutes","New Freedom 375 Local minutes","New Freedom 375 Non-Stop data - Flexi minutes","New Freedom 375 Non-Stop data - Local minutes","New Freedom 500 Data -Flexi minutes- 12 months commitment","New Freedom 500 Data -Local minutes-12 months commitment","New Freedom 500 Non-Stop Data - Flexi Minutes 12 months commitment","New Freedom 500 Non-Stop Data - Local Minutes 12 months commitment","New Freedom 600 Non-Stop Data - Flexi Minutes","New Freedom 600 Non-Stop data - Local minutes","New Freedom 600 unlimited 12 months commitment","New Freedom 700 unlimited","Home Wireless 5G - 229","Home Wireless 5G - 299","Emirati Freedom 1500 -12 Months contract","Emirati Freedom 250 - 12 Months contract","Emirati Freedom 275","Emirati Freedom 400 - 12 Months contract","Emirati Freedom 450","Emirati Freedom 750 - 12 Months contract","Etisalat Emirati Plan 1000","Etisalat Emirati Plan 150","Etisalat Emirati Plan 250","Etisalat Postpaid Emirati Plan 3 with 450 Rental","Etisalat Postpaid Smart Plan 3 with 450 Rental","Etisalat Smart Plan 1000","Etisalat Smart Plan 150","Etisalat Smart Plan 250","Freedom Plan 100 - Flexi Plan - 12 Months Contract","Freedom Plan 100 - Local Plan - 12 Months Contract","Freedom plan 125 - Flexi Plan","Freedom plan 125 - Local Plan","Freedom Plan 175 - Flexi Plan - 12 Months Contract","Freedom Plan 175 - Local Plan - 12 Months Contract","Freedom Plan 200 - Flexi Plan","Freedom plan 200 - Local Plan","Freedom Plan 225 - Local Plan - 12 Months Contract","Freedom plan 225 - Local Plan 12 months contract","Freedom plan 225 - Plan Flexi 12 Month(s) contract","Freedom plan 250 - Flexi Plan","Freedom Plan 250 - Local Plan","Freedom Plan 275 - Flexi Plan - 12 Months Contract","Freedom plan 275 - Flexi Plan 12 months contract","Freedom Plan 275 - Local Plan - 12 Months Contract","Freedom plan 275 - Local Plan 12 months contract","Freedom Plan 300 - Flexi Plan","Freedom plan 300 - Local Plan","Freedom plan 300 -Flexi Plan","Freedom Plan 600 - Flexi Plan","Gold Postpaid Plan - VIP ((3,500 Flexible Minutes and 100GB) - 2 years contract)","Gold Postpaid Plan - VIP ((Unlimited Local Minutes and 100GB) - 2 years contract)","New Postpaid My Data Plan Yearly Pack 50GB","New Postpaid Yearly Plan 150 A Flexi Min","New Postpaid Yearly Plan 150 B Local Min","New Postpaid Yearly Plan 250 Local Min","Package for New My Data Plan Yearly Pack 10GB for postpaid","Package for New My Data Plan Yearly Pack 20GB for postpaid","299 Elite","389 Elife starter","429 Elife ultra","699 Elife ultra","999 Elife ultra","639 Elife ultra","New Freedom 500 Data Gold - Flexi Minutes 24 months commitment","Freedom Live 375 Flexi minutes 12 months commitment","Freedom Live 375 Local minutes 12 months commitment","Platinum Postpaid Plan (1000 Flexible Minutes - 100 GB) - 2 Years Contract","Freedom Live 1350 Flexi minutes","Freedom Live 1350 Local minutes","Freedom Live 1250 Local minutes 12 months commitment","Freedom Live 1250 Flexi minutes 12 months commitment","NEO - 399","NEO - 799","Freedom Live 425 Local","Freedom Live 425 Flexi","Freedom Live 650 Flexi minutes 12 months commitment","Freedom Live 650 Local minutes 12 months commitment","Freedom Live 750 Flexi","Freedom Live 750 Local","New Freedom 500 Data Gold - Local Minutes 24 months commitment","Elife Classic Package","New Freedom 375 Non-Stop data - Flexi","New Freedom 375 Non-Stop data - Local","New Freedom 425 Non-Stop data - Local","New Freedom 425 Non-Stop data - Flexi"];
@@ -239,6 +241,8 @@ function openGooglePrefill(){
 }
 $("googleFormBtn").addEventListener("click",openGooglePrefill);
 
+
+$("clear").onclick=()=>{form.reset();
 $("date").value=todayIso();selectedPlan=null;generated="";$("planSelected").textContent="";$("planError").textContent="";$("outputBox").hidden=true;$("status").textContent="Form cleared.";form.querySelectorAll(".invalid,.error").forEach(e=>{if(e.id!=="planError")e.remove();else e.textContent=""})};
 $("date").value=todayIso();
 </script></body></html>
