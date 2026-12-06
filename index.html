@@ -241,7 +241,7 @@ function openGooglePrefill(){
  const activationMap={NEW:"New",MNP:"MNP",P2P:"P2P"};
  const activation=activationMap[val("activation").toUpperCase()]||val("activation");
  put("activation",activation);
- put("customerName",val("customerName"));put("contract",val("contract"));
+ put("customerName",val("customerName"));put("contract",val("contract").toUpperCase()==="YES"?"Contract":"No contract");
  put("advanceStatus",Number(val("advance"))>0?"Advance Payment":"AECB Accepted / Eligible Customer");
  const nationality=val("nationality").toUpperCase();
  put("nationality",nationality);put("contact",val("contact"));put("language",val("language"));put("gift",val("gift"));
