@@ -21,7 +21,7 @@
 <main class="main"><form id="form" class="formCard" novalidate><div class="grid">
 <div class="field"><label for="date">Date *</label><input id="date" type="date" required></div>
 <div class="field"><label for="executive">Executive Name *</label><select id="executive" required><option value="">Select executive</option></select></div>
-<div class="field"><label for="activation">Type of Activation *</label><select id="activation" required><option value="">Select type</option><option>MNP</option><option>NEW</option><option>P2P</option></select></div>
+<div class="field"><label for="activation">Type of Activation *</label><select id="activation" required><option value="">Select type</option><option>MNP</option><option>NEW</option><option>P2P</option><option>Home Wireless</option></select></div>
 <div class="field"><label for="customerName">Customer Name *</label><div class="scanRow"><input id="customerName" autocomplete="off" placeholder="Full name" required><button class="btn scanBtn" id="scanId" type="button" onclick="window.openIdScanner && window.openIdScanner()">▣ Scan ID</button></div><div class="scanNote">Scan the front of the Emirates ID to read the name and ID number.</div></div>
 <div class="field"><label for="eid">EID Last 4 Digit Number *</label><input id="eid" inputmode="numeric" maxlength="4" placeholder="1234" required></div>
 <div class="field"><label for="plan">Plan Name / Price (AED) *</label><div class="suggestWrap"><input id="plan" role="combobox" aria-expanded="false" aria-controls="planList" autocomplete="off" placeholder="Type price (e.g. 250) or plan name"><div id="planList" class="suggestions" role="listbox" hidden></div></div><div class="selected" id="planSelected"></div><div class="error" id="planError"></div></div>
