@@ -266,7 +266,7 @@ $("googleContinue").addEventListener("click",()=>{
 $("googleFormBtn").addEventListener("click",openGooglePrefill);
 
 
-$("clear").onclick=()=>{form.reset();
+$("clear").onclick=()=>{form.reset();updateSwitchPrompt();
 $("date").value=todayIso();selectedPlan=null;generated="";$("planSelected").textContent="";$("planError").textContent="";$("outputBox").hidden=true;$("status").textContent="Form cleared.";form.querySelectorAll(".invalid,.error").forEach(e=>{if(e.id!=="planError")e.remove();else e.textContent=""})};
 $("date").value=todayIso();
 </script></body></html>
