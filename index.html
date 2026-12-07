@@ -209,6 +209,36 @@ label{display:block;min-height:18px;font-size:9px;line-height:1.2;margin:0 0 4px
  .scanBtn{padding:0 6px;font-size:9px}
 }
 
+
+/* Normalize native date/select controls and keep every field the same size */
+.formCard .grid{align-items:stretch}
+.formCard .field{display:flex;flex-direction:column;align-self:stretch;min-width:0}
+.formCard .field>label{flex:0 0 22px;height:22px;min-height:22px;max-height:22px;display:flex;align-items:flex-start;line-height:11px;overflow:hidden}
+.formCard .field>input,
+.formCard .field>select,
+.formCard .field>.suggestWrap>input,
+.formCard .field>.suggestWrap>select,
+.formCard .field .scanRow>input{
+ width:100%!important;min-width:0!important;height:42px!important;min-height:42px!important;max-height:42px!important;
+ box-sizing:border-box!important;line-height:normal!important;vertical-align:middle;
+ border-radius:10px!important;padding-top:0!important;padding-bottom:0!important;
+}
+.formCard .field .suggestWrap{width:100%;min-width:0}
+.formCard .field .scanRow{width:100%;min-width:0;height:42px;align-items:stretch}
+.formCard .field .scanRow>input{flex:1 1 0}
+.formCard .field .scanRow>.scanBtn{height:42px!important;min-height:42px!important;max-height:42px!important;align-self:stretch;box-sizing:border-box}
+.formCard input[type="date"]{display:block;-webkit-appearance:none;appearance:none;text-align:left}
+.formCard select{display:block;-webkit-appearance:auto;appearance:auto}
+@media(max-width:760px){
+ .formCard .field>label{flex-basis:24px;height:24px;min-height:24px;max-height:24px;line-height:12px}
+ .formCard .field>input,
+ .formCard .field>select,
+ .formCard .field>.suggestWrap>input,
+ .formCard .field .scanRow>input{height:44px!important;min-height:44px!important;max-height:44px!important;font-size:16px!important}
+ .formCard .field .scanRow{height:44px}
+ .formCard .field .scanRow>.scanBtn{height:44px!important;min-height:44px!important;max-height:44px!important}
+}
+
 </style></head>
 <body>
 <header class="hero"><div class="heroIn"><div class="eyebrow">Activation Team · UAE</div><h1>Customer Verification Process</h1><p>Fill in the customer details and generate a ready-to-share verification form.</p></div></header>
