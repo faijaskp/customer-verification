@@ -63,6 +63,69 @@ input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 4px color-
 @media(max-width:760px){.hero{padding:48px 18px 72px}.main{padding-left:12px;padding-right:12px}.formCard,.output{padding:24px 18px;border-radius:21px}.actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.actions .btn{font-size:12px;min-height:49px}#googleFormBtn{grid-column:1/-1;grid-row:auto}.formCard:before{left:18px;right:18px}}
 @media(min-width:761px) and (max-width:980px){.actions{grid-template-columns:repeat(3,minmax(0,1fr))}#googleFormBtn{grid-column:span 1}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Compact single-screen layout */
+:root{--bg:#edf2fa;--card:#fff;--text:#14213a;--muted:#687790;--line:#d7e0ee;--primary:#2857d8;--primaryText:#fff;--soft:#edf2ff;--shadow:0 16px 42px #142b5017}
+:root.dark{--bg:#080f1d;--card:#111c30;--text:#f1f5ff;--muted:#a1afc6;--line:#2b3a53;--primary:#84a8ff;--primaryText:#07152c;--soft:#1a2942;--shadow:0 18px 46px #0007}
+body{min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#416de51c,transparent 35%),radial-gradient(ellipse at 90% 10%,#d7192010,transparent 28%),var(--bg);font-size:13px;line-height:1.35}
+.hero{padding:17px 16px 48px;background:linear-gradient(112deg,#0a1428 0%,#17345f 52%,#285bd0 100%)}
+.hero:before{width:220px;height:220px;right:-55px;top:-145px}
+.hero:after{width:150px;height:150px;right:17%;bottom:-125px;box-shadow:0 0 0 20px #ffffff09,0 0 0 42px #ffffff06}
+.heroIn{max-width:1100px}
+.eyebrow{font-size:9px;letter-spacing:.16em}
+.hero h1{font-size:clamp(21px,3vw,30px);line-height:1.08;letter-spacing:-.035em;margin:7px 0 5px}
+.hero p{font-size:11px;opacity:.82}
+.main{max-width:1160px;margin-top:-31px;padding:0 12px 12px}
+.formCard,.output{padding:15px 17px;border-radius:18px;box-shadow:0 14px 38px #142b5018,0 2px 8px #142b5008}
+.formCard:before{left:18px;right:18px;height:3px}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 13px;padding-top:2px}
+.field{min-width:0}
+label{font-size:9px;letter-spacing:.045em;margin-bottom:4px;line-height:1.2}
+input,select{height:37px;border-radius:9px;padding:0 10px;font-size:12px;min-width:0}
+input:focus,select:focus{box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 17%,transparent)}
+.scanRow{gap:5px}.scanRow input{min-width:0}.scanBtn{min-height:37px;height:37px;padding:5px 8px;font-size:10px;border-radius:9px}
+.scanNote{font-size:9px;line-height:1.2;margin-top:3px}
+.selected{font-size:10px;margin-top:3px}.error{font-size:10px;margin-top:2px}
+.suggestions{max-height:220px}
+.suggestion{font-size:12px;padding:8px}
+.actions{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:13px;padding-top:11px;border-top:1px solid var(--line)}
+.actions .btn{min-width:0;min-height:39px;height:auto;padding:7px 6px;border-radius:9px;font-size:10px;line-height:1.2;white-space:normal}
+#googleFormBtn{grid-column:auto;min-height:39px;border-radius:9px;letter-spacing:.015em;font-size:10px}
+.hint{text-align:center;font-size:9px;line-height:1.25;margin:8px 0 0}
+.status{font-size:10px;min-height:0;margin-top:4px}
+.output{margin-top:10px}.output h2{font-size:15px}.output pre{font-size:11px;padding:9px}
+@media(max-width:760px){
+ .hero{padding:13px 13px 43px}
+ .main{padding:0 8px 10px;margin-top:-29px}
+ .formCard,.output{padding:13px 11px;border-radius:15px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 8px}
+ .wide{grid-column:1/-1}
+ label{font-size:8.5px;letter-spacing:.025em}
+ input,select{height:36px;padding:0 8px;font-size:11px}
+ .scanRow{gap:4px}.scanBtn{height:36px;min-height:36px;padding:4px 6px;font-size:9px}
+ .scanNote{display:none}
+ .actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:11px;padding-top:9px}
+ .actions .btn{font-size:9px;min-height:37px;padding:6px 4px}
+ #googleFormBtn{grid-column:span 2;font-size:9px;min-height:37px}
+ .hint{font-size:8px;margin-top:7px}
+}
+@media(max-width:370px){
+ .grid{gap:8px 6px}
+ .formCard{padding-left:9px;padding-right:9px}
+ input,select{font-size:10px;padding:0 6px}
+ label{font-size:8px}
+ .actions .btn{font-size:8px}
+}
+@media(min-width:761px) and (max-height:800px){
+ .hero{padding-top:12px;padding-bottom:42px}
+ .main{margin-top:-27px}
+ .formCard{padding-top:13px;padding-bottom:12px}
+ .grid{gap:8px 12px}
+ input,select{height:35px}
+ .actions{margin-top:10px;padding-top:9px}
+ .actions .btn,#googleFormBtn{min-height:36px}
+ .hint{margin-top:6px}
+}
 </style></head>
 <body>
 <header class="hero"><div class="heroIn"><div class="eyebrow">Activation Team · UAE</div><h1>Customer Verification Process</h1><p>Fill in the customer details and generate a ready-to-share verification form.</p></div></header>
