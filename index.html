@@ -132,6 +132,43 @@ input:focus,select:focus{box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 1
  input,select,textarea{font-size:16px!important}
  input:focus,select:focus,textarea:focus{transform:none!important}
 }
+
+/* Final compact sizing: keep the full verification form clear and space-efficient */
+.hero{padding:11px 14px 39px}
+.hero h1{font-size:clamp(18px,2.2vw,24px);margin:4px 0 3px;line-height:1.08}
+.hero p{font-size:10px;line-height:1.2}
+.main{margin-top:-26px}
+.formCard{padding:12px 14px}
+.grid{gap:7px 10px}
+label{font-size:9px;margin-bottom:3px;line-height:1.15}
+input,select{height:34px;padding:0 8px;font-size:12px}
+.scanBtn{height:34px;min-height:34px}
+.actions{margin-top:9px;padding-top:8px;gap:6px}
+.actions .btn,#googleFormBtn{min-height:34px;padding:6px 5px;font-size:9px}
+.hint{font-size:8px;margin-top:5px}
+.status{font-size:9px}
+@media(max-width:760px){
+ .hero{padding:9px 11px 35px}
+ .hero h1{font-size:18px;letter-spacing:-.02em}
+ .hero p{font-size:9px}
+ .main{margin-top:-23px;padding-left:7px;padding-right:7px}
+ .formCard{padding:10px 9px;border-radius:13px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 7px}
+ label{font-size:8px;margin-bottom:3px}
+ input,select{height:33px;padding:0 6px;font-size:16px!important}
+ .scanRow{gap:3px}.scanBtn{height:33px;min-height:33px;padding:3px 5px;font-size:9px}
+ .actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:8px;padding-top:7px}
+ .actions .btn,#googleFormBtn{min-height:33px;padding:5px 3px;font-size:8px;line-height:1.15}
+ #googleFormBtn{grid-column:span 2;font-size:9px}
+ .hint{font-size:7.5px;line-height:1.15;margin-top:5px}
+}
+@media(max-width:370px){
+ .formCard{padding-left:7px;padding-right:7px}
+ .grid{gap:6px 5px}
+ label{font-size:7.5px}
+ input,select{font-size:16px!important;padding:0 5px}
+}
+
 </style></head>
 <body>
 <header class="hero"><div class="heroIn"><div class="eyebrow">Activation Team · UAE</div><h1>Customer Verification Process</h1><p>Fill in the customer details and generate a ready-to-share verification form.</p></div></header>
