@@ -169,6 +169,46 @@ input,select{height:34px;padding:0 8px;font-size:12px}
  input,select{font-size:16px!important;padding:0 5px}
 }
 
+
+/* Consistent field sizing and alignment across the entire form */
+*,*::before,*::after{box-sizing:border-box}
+.formCard{width:100%;max-width:100%;overflow:visible}
+.grid{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:10px;align-items:start}
+.field{width:100%;min-width:0}
+.field>input,.field>select,.field .suggestWrap,.field .scanRow{width:100%;max-width:100%;min-width:0}
+.field .suggestWrap{display:block}
+input,select{display:block;width:100%;min-width:0;height:42px;box-sizing:border-box;border-radius:10px;padding:0 10px}
+label{display:block;min-height:18px;font-size:9px;line-height:1.2;margin:0 0 4px;letter-spacing:.035em}
+.scanRow{display:flex;align-items:stretch;gap:6px}
+.scanRow input{flex:1 1 0;width:0;min-width:0;height:42px}
+.scanBtn{flex:0 0 auto;height:42px;min-height:42px;white-space:nowrap;padding:0 9px}
+.field.wide{grid-column:1/-1}
+.actions{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.actions .btn,#googleFormBtn{min-width:0;min-height:40px;height:auto;padding:8px 6px;font-size:10px;line-height:1.2;white-space:normal}
+#googleFormBtn{grid-column:span 2}
+@media(min-width:761px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px}
+ input,select,.scanRow input{height:40px}
+ .scanBtn{height:40px;min-height:40px}
+ .actions{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #googleFormBtn{grid-column:auto}
+}
+@media(max-width:760px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;row-gap:10px}
+ input,select,.scanRow input{height:42px;font-size:16px!important;padding:0 9px}
+ .scanBtn{height:42px;min-height:42px;font-size:10px;padding:0 8px}
+ label{font-size:8.5px;min-height:19px}
+ .actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .actions .btn,#googleFormBtn{min-height:40px;font-size:9px}
+ #googleFormBtn{grid-column:span 2}
+}
+@media(max-width:370px){
+ .grid{column-gap:7px;row-gap:9px}
+ .formCard{padding-left:8px;padding-right:8px}
+ label{font-size:8px}
+ .scanBtn{padding:0 6px;font-size:9px}
+}
+
 </style></head>
 <body>
 <header class="hero"><div class="heroIn"><div class="eyebrow">Activation Team · UAE</div><h1>Customer Verification Process</h1><p>Fill in the customer details and generate a ready-to-share verification form.</p></div></header>
