@@ -279,6 +279,29 @@ label{display:block;min-height:18px;font-size:9px;line-height:1.2;margin:0 0 4px
  .formCard .field .scanRow,.formCard .field .scanRow>input,.formCard .field .scanRow>.scanBtn{height:40px!important;min-height:40px!important;max-height:40px!important}
 }
 
+
+/* Match Gift Offer dropdown typography and control styling to the Country input */
+.formCard input,
+.formCard select{
+ font-family:inherit!important;
+ font-size:16px!important;
+ font-weight:400!important;
+ letter-spacing:normal!important;
+ line-height:normal!important;
+ color:var(--text)!important;
+ text-transform:none!important;
+}
+.formCard select{
+ text-align:left!important;
+ text-indent:0!important;
+ padding-left:9px!important;
+}
+.formCard select:invalid,
+.formCard select option[value=""]{color:var(--muted)!important}
+@media(min-width:761px){
+ .formCard input,.formCard select{font-size:14px!important}
+}
+
 </style></head>
 <body>
 <header class="hero"><div class="heroIn"><div class="eyebrow">Activation Team · UAE</div><h1>Customer Verification Process</h1><p>Fill in the customer details and generate a ready-to-share verification form.</p></div></header>
