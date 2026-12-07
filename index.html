@@ -239,6 +239,46 @@ label{display:block;min-height:18px;font-size:9px;line-height:1.2;margin:0 0 4px
  .formCard .field .scanRow>.scanBtn{height:44px!important;min-height:44px!important;max-height:44px!important}
 }
 
+
+/* Final width lock: date and native dropdowns must match their grid columns */
+.formCard .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:10px!important;align-items:start}
+.formCard .field{width:100%!important;max-width:100%!important;min-width:0!important;overflow:visible}
+.formCard .field>input,
+.formCard .field>select,
+.formCard .field>.suggestWrap,
+.formCard .field>.suggestWrap>input,
+.formCard .field .scanRow,
+.formCard .field .scanRow>input{
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ box-sizing:border-box!important;justify-self:stretch!important;
+}
+.formCard .field>input,
+.formCard .field>select,
+.formCard .field>.suggestWrap>input{
+ height:44px!important;min-height:44px!important;max-height:44px!important;
+ border-radius:10px!important;
+}
+.formCard .field input[type="date"]{
+ -webkit-appearance:none!important;appearance:none!important;
+ display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+ padding-left:9px!important;padding-right:9px!important;
+}
+.formCard .field input[type="date"]::-webkit-date-and-time-value{ text-align:left; min-width:0; }
+.formCard .field select{
+ -webkit-appearance:none!important;appearance:none!important;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23aab8cf' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E")!important;
+ background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:16px!important;
+ padding-right:34px!important;
+}
+.formCard .field .scanRow{display:flex!important;gap:6px!important;height:44px!important}
+.formCard .field .scanRow>input{flex:1 1 0!important;width:0!important;height:44px!important;max-height:44px!important}
+.formCard .field .scanRow>.scanBtn{flex:0 0 auto!important;height:44px!important;min-height:44px!important;max-height:44px!important}
+@media(min-width:761px){
+ .formCard .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .formCard .field>input,.formCard .field>select,.formCard .field>.suggestWrap>input{height:40px!important;min-height:40px!important;max-height:40px!important}
+ .formCard .field .scanRow,.formCard .field .scanRow>input,.formCard .field .scanRow>.scanBtn{height:40px!important;min-height:40px!important;max-height:40px!important}
+}
+
 </style></head>
 <body>
 <header class="hero"><div class="heroIn"><div class="eyebrow">Activation Team · UAE</div><h1>Customer Verification Process</h1><p>Fill in the customer details and generate a ready-to-share verification form.</p></div></header>
