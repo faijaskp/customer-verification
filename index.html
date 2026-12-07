@@ -126,6 +126,12 @@ input:focus,select:focus{box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 1
  .actions .btn,#googleFormBtn{min-height:36px}
  .hint{margin-top:6px}
 }
+
+/* Prevent iPhone Safari from auto-zooming when a field receives focus */
+@media(max-width:760px){
+ input,select,textarea{font-size:16px!important}
+ input:focus,select:focus,textarea:focus{transform:none!important}
+}
 </style></head>
 <body>
 <header class="hero"><div class="heroIn"><div class="eyebrow">Activation Team · UAE</div><h1>Customer Verification Process</h1><p>Fill in the customer details and generate a ready-to-share verification form.</p></div></header>
