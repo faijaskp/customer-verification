@@ -339,9 +339,15 @@ body{background:radial-gradient(ellipse at 50% 0%,#ff3a301c,transparent 42%),lin
  .anniversary-divider{height:72px}
 }
 
+
+/* Use the supplied anniversary artwork exactly as uploaded */
+.etisalat-anniversary{padding:0!important;min-height:0!important;height:auto!important;background:#e10600!important;overflow:hidden!important;line-height:0!important}
+.etisalat-anniversary .exact-anniversary-artwork{display:block!important;width:100%!important;height:auto!important;max-width:none!important;object-fit:contain!important;margin:0!important}
+.etisalat-anniversary .anniversary-brand,.etisalat-anniversary .anniversary-swoosh{display:none!important}
+
 </style></head>
 <body>
-<div class="etisalat-anniversary" aria-label="Etisalat 50 years of more"><div class="anniversary-brand"><div class="etisalat-wordmark"><span class="etisalat-symbol">◒</span><span>etisalat</span></div><div class="anniversary-divider"></div><div class="anniversary-mark"><strong>50</strong><span class="anniversary-ar">عاماً وأكثر</span><span class="anniversary-en">Years of more</span></div></div><svg class="anniversary-swoosh" viewBox="0 0 900 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="anniversaryGradient" x1="0" x2="1"><stop offset="0" stop-color="#8e174b"/><stop offset=".48" stop-color="#a51e4d"/><stop offset="1" stop-color="#087b72"/></linearGradient></defs><path d="M-20 116 C170 14 340 12 500 48 S760 42 920 112" fill="none" stroke="url(#anniversaryGradient)" stroke-width="36" stroke-linecap="round"/></svg></div>
+<div class="etisalat-anniversary" aria-label="Etisalat 50 years of more"><img class="exact-anniversary-artwork" src="assets/etisalat-50-anniversary.svg" alt="Etisalat 50 Years of More anniversary logo"></div>
 <header class="hero"><div class="heroIn"><div class="eyebrow">Activation Team · UAE</div><h1>Customer Verification Process</h1><p>Fill in the customer details and generate a ready-to-share verification form.</p></div></header>
 <main class="main"><form id="form" class="formCard" novalidate><div class="grid">
 <div class="field"><label for="date">Date *</label><input id="date" type="date" required></div>
