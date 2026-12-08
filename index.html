@@ -579,7 +579,7 @@ body{
 .outputHead h2{font-size:24px!important;font-weight:900!important;letter-spacing:-.03em}
 .output pre{border:1px solid #e3e9f1!important;border-radius:15px!important;background:#f5f7fb!important}
 .googlePanel,.scanPanel,.switchPopupCard{border-radius:26px!important}
-@media(max-width:900px){
+.customer-name-field{grid-column:span 2}@media(max-width:900px){.customer-name-field{grid-column:span 2}}@media(max-width:650px){.customer-name-field{grid-column:1/-1}}@media(max-width:900px){
  .formCard .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px 14px!important}
 }
 @media(max-width:650px){
@@ -716,7 +716,7 @@ input:focus,select:focus{border-color:#e50914;box-shadow:0 0 0 2px #e509142c;bac
 <div class="field"><label for="date">Date *</label><input id="date" type="date" required></div>
 <div class="field"><label for="executive">Executive Name *</label><select id="executive" required><option value="">Select executive</option></select></div>
 <div class="field"><label for="activation">Type of Activation *</label><select id="activation" required><option value="">Select type</option><option>MNP</option><option>NEW</option><option>P2P</option><option>Home Wireless</option></select></div>
-<div class="field"><label for="customerName">Customer Name *</label><div class="scanRow"><input id="customerName" autocomplete="off" placeholder="Full name" required><button class="btn scanBtn" id="scanId" type="button" onclick="window.openIdScanner && window.openIdScanner()">▣ Scan ID</button></div><div class="scanNote">Scan the front of the Emirates ID to read the name and ID number.</div></div>
+<div class="field customer-name-field"><label for="customerName">Customer Name *</label><div class="scanRow"><input id="customerName" autocomplete="off" placeholder="Full name" required><button class="btn scanBtn" id="scanId" type="button" onclick="window.openIdScanner && window.openIdScanner()">▣ Scan ID</button></div><div class="scanNote">Scan the front of the Emirates ID to read the name and ID number.</div></div>
 <div class="field"><label for="eid">EID Last 4 Digit Number *</label><input id="eid" inputmode="numeric" maxlength="4" placeholder="1234" required></div>
 <div class="field"><label for="plan">Plan Name / Price (AED) *</label><div class="suggestWrap"><input id="plan" role="combobox" aria-expanded="false" aria-controls="planList" autocomplete="off" placeholder="Type price (e.g. 250) or plan name"><div id="planList" class="suggestions" role="listbox" hidden></div></div><div class="selected" id="planSelected"></div><div class="error" id="planError"></div></div>
 <div class="field"><label for="contract">Contract *</label><select id="contract" required><option value="">Select</option><option>Yes</option><option>No</option></select></div>
