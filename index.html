@@ -739,11 +739,54 @@ input,select{height:48px}
 }
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.heroAction,.btn{transition:none}}
+
+/* Maximum practical space optimization */
+.appNav{height:56px;padding-top:0;padding-bottom:0}
+.hero{padding:20px clamp(14px,3vw,34px) 18px;min-height:0}
+.heroIn{display:block;max-width:1260px}
+.eyebrow{font-size:9px;letter-spacing:.14em}
+.hero h1{font-size:clamp(27px,3vw,34px);line-height:1.05;margin:7px 0 5px;letter-spacing:-.035em}
+.hero h1 br{display:none}
+.hero p{font-size:11px;line-height:1.35;margin:0;max-width:700px}
+.main{padding-top:10px;padding-bottom:24px}
+.formCard{padding:15px}
+.grid{gap:10px 12px}
+label{font-size:11px;margin-bottom:4px}
+input,select{height:43px;font-size:13px}
+.scanNote{font-size:9px;line-height:1.3;margin-top:2px}
+.selected,.error{font-size:10px;margin-top:2px}
+.actions{margin-top:12px;padding-top:10px;gap:7px}
+.btn{min-height:41px;padding:8px 9px;font-size:11px}
+.hint{font-size:9px;line-height:1.35;margin:7px 0 0}
+.status{font-size:10px;min-height:12px;margin-top:5px}
+.output{margin-top:10px;padding:14px}
+@media(max-width:650px){
+ .appNav{height:48px;padding:0 9px;gap:8px}
+ .navBrand{font-size:9px;letter-spacing:.08em}
+ .brandSub{font-size:5px;letter-spacing:.1em}
+ .navTabs{gap:10px}
+ .navTab{font-size:10px}
+ .hero{padding:13px 13px 12px}
+ .eyebrow{font-size:8px;letter-spacing:.12em}
+ .hero h1{font-size:27px;line-height:1;margin:6px 0 4px}
+ .hero p{font-size:10px;line-height:1.25}
+ .main{padding:8px 8px 18px}
+ .formCard{padding:10px 9px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 8px}
+ .customer-name-field{grid-column:1/-1}
+ label{font-size:10px;line-height:1.2;margin-bottom:3px}
+ input,select{height:40px;padding:0 8px;font-size:16px}
+ .scanBtn{min-height:40px;font-size:9px;padding:6px 5px}
+ .scanNote{font-size:8px}
+ .actions{margin-top:10px;padding-top:8px;gap:6px}
+ .btn{min-height:38px;font-size:10px;padding:7px 5px}
+ .hint{font-size:8px;margin-top:6px}
+}
 </style></head>
 <body>
 <nav class="appNav"><div class="navBrand"><span>VERIFICATION<span class="brandSub">ACTIVATION WORKSPACE</span></span></div><div class="navTabs"><a class="navTab active" href="#overview">Customer Details</a><a class="navTab" href="#verification">Verification</a><a class="navTab" href="#share">Submission</a></div><div class="navStatus"><i></i> UAE TEAM</div></nav>
 <header class="hero" id="overview"><div class="heroIn"><div class="heroCopy"><div class="eyebrow">ACTIVATION TEAM <span>•</span> UAE</div><h1>Customer<br><em>Verification.</em></h1><p>A streamlined workspace to capture customer details, verify activations and prepare submissions.</p></div></div></header>
-<main class="main"><div class="sectionHead" id="verification"><div><p>Complete all required fields to prepare the customer record.</p></div><span class="secureTag">● PRIVATE SESSION</span></div><form id="form" class="formCard" novalidate><div class="grid">
+<main class="main"><div id="verification"></div><form id="form" class="formCard" novalidate><div class="grid">
 <div class="field"><label for="date">Date *</label><input id="date" type="date" required></div>
 <div class="field"><label for="executive">Executive Name *</label><select id="executive" required><option value="">Select executive</option></select></div>
 <div class="field"><label for="activation">Type of Activation *</label><select id="activation" required><option value="">Select type</option><option>MNP</option><option>NEW</option><option>P2P</option><option>Home Wireless</option></select></div>
