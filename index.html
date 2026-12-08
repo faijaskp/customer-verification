@@ -686,6 +686,27 @@ input:focus,select:focus{border-color:#e50914;box-shadow:0 0 0 2px #e509142c;bac
 @media(max-width:900px){.heroIn{grid-template-columns:1fr minmax(240px,.8fr);gap:25px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.appNav{height:62px;padding:0 14px;gap:10px}.navBrand{font-size:11px;gap:8px}.brandMark{width:30px;height:30px}.brandSub{font-size:7px}.navTabs{gap:15px;overflow-x:auto;white-space:nowrap}.navTab{font-size:11px}.navStatus{display:none}.hero{padding:37px 17px 42px}.heroIn{grid-template-columns:1fr;gap:25px}.hero h1{font-size:43px;margin:15px 0 12px}.hero p{font-size:13px}.heroPanel{padding:17px 18px}.main{padding:27px 12px 42px}.sectionHead{align-items:flex-start;flex-direction:column;gap:12px}.formCard,.output{padding:18px 14px;border-radius:7px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 11px}.field{min-width:0}label{font-size:11px;line-height:1.35}input,select{height:48px;padding:0 9px;font-size:16px;min-width:0}.scanRow{gap:5px}.scanBtn{font-size:10px;padding:8px 6px;min-height:48px}.actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.btn{font-size:11px;padding:9px 7px;min-width:0}.actions #googleFormBtn{grid-column:1/-1}.hint{font-size:9px}.wide{grid-column:1/-1}}
 @media(max-width:360px){.navTabs{gap:10px}.navTab{font-size:10px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+/* Compact mobile header and hero: remove excess vertical space */
+.hero:before,.hero:after{display:none!important}
+.hero{background:linear-gradient(115deg,#151515 0%,#171717 68%,#260b0d 100%)!important}
+@media(max-width:650px){
+ .appNav{height:58px;padding:0 12px;gap:12px;overflow:hidden}
+ .navBrand{flex:0 0 auto;font-size:10px;letter-spacing:.1em;line-height:1.15}
+ .brandSub{font-size:6px;letter-spacing:.14em;margin-top:2px}
+ .navTabs{flex:1 1 auto;min-width:0;gap:13px;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .navTabs::-webkit-scrollbar{display:none}
+ .navTab{flex:0 0 auto;font-size:11px}
+ .hero{padding:23px 17px 25px;min-height:0}
+ .heroIn{display:block}
+ .eyebrow{font-size:9px;letter-spacing:.14em}
+ .hero h1{font-size:clamp(34px,9vw,40px);line-height:1.02;margin:12px 0 10px;letter-spacing:-.045em}
+ .hero p{font-size:12px;line-height:1.5;max-width:460px;margin:0}
+ .main{padding-top:18px}
+ .sectionHead{margin-bottom:13px}
+ .sectionHead p{font-size:11px;line-height:1.45;margin:0}
+ .secureTag{font-size:8px;padding:6px 8px}
+}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.heroAction,.btn{transition:none}}
 </style></head>
 <body>
