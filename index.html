@@ -1079,6 +1079,20 @@ body{min-height:100%;overflow-x:hidden}
  }
  .formCard .field>select{font-size:16px!important}
 }
+
+/* Highlight and gently blink the Verification heading */
+@keyframes verificationWordBlink{
+  0%,100%{opacity:1;text-shadow:0 0 10px #e5091440}
+  50%{opacity:.42;text-shadow:0 0 18px #e50914a8}
+}
+.hero h1 em{
+  color:#e50914!important;
+  font-style:normal!important;
+  animation:verificationWordBlink 1.15s ease-in-out infinite!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .hero h1 em{animation:none!important;opacity:1!important}
+}
 </style></head>
 <body>
 <nav class="appNav"><div class="navBrand"><span>VERIFICATION<span class="brandSub">ACTIVATION WORKSPACE</span></span></div><div class="navTabs"><a class="navTab active" href="#overview">Customer Details</a><a class="navTab" href="#verification">Verification</a><a class="navTab" href="#share">Submission</a></div><div class="navStatus"><i></i> UAE TEAM</div></nav>
