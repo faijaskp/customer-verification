@@ -612,10 +612,86 @@ body{
  .formCard .field>input,.formCard .field>select,.formCard .field>.suggestWrap>input{font-size:15px!important}
 }
 
+
+/* Netflix-inspired premium dashboard system */
+:root{--bg:#090909;--card:#171717;--text:#f5f5f1;--muted:#a3a3a3;--line:#343434;--primary:#e50914;--primaryText:#fff;--soft:#242424;--shadow:0 24px 70px #0009;color-scheme:dark}
+:root.dark{--bg:#090909;--card:#171717;--text:#f5f5f1;--muted:#a3a3a3;--line:#343434;--primary:#e50914;--primaryText:#fff;--soft:#242424;--shadow:0 24px 70px #0009}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{background:#090909;color:#f5f5f1;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0}
+.appNav{height:76px;padding:0 clamp(18px,5vw,70px);display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(180deg,#050505 0%,#0b0b0b 100%);border-bottom:1px solid #242424;position:relative;z-index:20}
+.navBrand{display:flex;align-items:center;gap:11px;color:#fff;font-size:13px;font-weight:900;letter-spacing:.13em;white-space:nowrap}
+.brandMark{width:34px;height:34px;display:grid;place-items:center;background:#e50914;color:white;font-size:20px;font-weight:950;border-radius:5px;box-shadow:0 5px 20px #e5091430}
+.brandSub{display:block;color:#888;font-size:8px;letter-spacing:.19em;font-weight:700;margin-top:3px}
+.navTabs{display:flex;align-items:center;gap:30px;height:100%}
+.navTab{height:100%;display:flex;align-items:center;position:relative;color:#bdbdbd;text-decoration:none;font-size:13px;font-weight:650;transition:color .2s}
+.navTab:hover,.navTab.active{color:#fff}
+.navTab.active:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:#e50914;border-radius:3px 3px 0 0}
+.navStatus{font-size:10px;letter-spacing:.12em;font-weight:800;color:#aaa;white-space:nowrap}
+.navStatus i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#46c37b;margin-right:7px;box-shadow:0 0 0 4px #46c37b20}
+.hero{padding:56px clamp(18px,5vw,70px) 72px;background:linear-gradient(110deg,#171717 0%,#111 55%,#260b0d 100%);border-bottom:1px solid #292929;overflow:hidden}
+.heroIn{max-width:1260px;margin:auto;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);align-items:center;gap:56px}
+.eyebrow{font-size:10px;letter-spacing:.2em;font-weight:850;color:#aaa;opacity:1;padding:0;border:0;background:none;border-radius:0;backdrop-filter:none}
+.eyebrow:before{display:none}
+.eyebrow span{color:#e50914;margin:0 5px}
+.hero h1{font-size:clamp(40px,6vw,66px);line-height:.99;letter-spacing:-.055em;font-weight:900;margin:19px 0 17px;text-shadow:none}
+.hero h1 em{font-style:normal;color:#e50914}
+.hero p{font-size:15px;line-height:1.7;color:#bdbdbd;max-width:560px}
+.heroAction{display:inline-flex;align-items:center;gap:22px;margin-top:17px;padding:12px 17px;border-radius:5px;background:#e50914;color:#fff;text-decoration:none;font-size:13px;font-weight:850;box-shadow:0 7px 24px #e5091430;transition:background .2s,transform .2s}
+.heroAction:hover{background:#f6121d;transform:translateY(-2px)}
+.heroPanel{background:linear-gradient(145deg,#222,#151515);border:1px solid #383838;border-radius:10px;padding:21px 23px;box-shadow:0 24px 65px #0008}
+.panelTop{display:flex;justify-content:space-between;align-items:center;color:#929292;font-size:9px;font-weight:850;letter-spacing:.18em}
+.liveDot{color:#e8e8e8;font-size:9px;letter-spacing:.08em}.liveDot:first-letter{color:#45c779}
+.panelTitle{font-size:19px;font-weight:850;letter-spacing:-.03em;margin:17px 0 15px}
+.panelLine{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #353535;color:#bdbdbd;font-size:12px}
+.panelLine b{color:#e50914;font-size:12px}
+.panelFoot{display:flex;align-items:center;gap:9px;border-top:1px solid #353535;padding-top:15px;margin-top:3px;color:#ddd;font-size:11px;font-weight:700}
+.panelIcon{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#163c2a;color:#55d68a}
+.main{max-width:1260px;margin:0 auto;padding:36px clamp(14px,3vw,34px) 64px}
+.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:0 0 20px}
+.sectionKicker{font-size:9px;font-weight:900;letter-spacing:.2em;color:#e50914;margin-bottom:7px}
+.sectionHead h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.04em;margin:0;font-weight:850;color:#fff}
+.sectionHead p{font-size:12px;color:#999;margin:6px 0 0}
+.secureTag{font-size:9px;letter-spacing:.1em;font-weight:850;color:#aaa;border:1px solid #393939;background:#171717;padding:8px 11px;border-radius:4px;white-space:nowrap}
+.formCard,.output{background:#171717;border:1px solid #303030;border-radius:9px;padding:clamp(18px,3vw,30px);box-shadow:0 18px 55px #0007;backdrop-filter:none}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px}
+label{font-size:12px;color:#ddd;font-weight:750;letter-spacing:.01em;margin-bottom:8px}
+label span{color:#999}
+input,select{height:52px;border:1px solid #414141;border-radius:5px;background:#242424;color:#f5f5f1;padding:0 14px;font-size:14px;box-shadow:none}
+input::placeholder{color:#888}
+input:focus,select:focus{border-color:#e50914;box-shadow:0 0 0 2px #e509142c;background:#292929}
+.suggestions{background:#202020;border-color:#444;border-radius:6px}
+.suggestion{color:#eee}.suggestion:hover{background:#303030}
+.price{background:#383838;color:#fff}
+.selected{color:#ff737a}
+.scanBtn{background:#303030;color:#fff;border-color:#555}
+.scanBtn:hover{background:#3b3b3b}
+.actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:27px;padding-top:22px;border-top:1px solid #333}
+.btn{min-height:48px;border-radius:5px;background:#292929;border-color:#454545;color:#eee;font-size:12px;font-weight:800;box-shadow:none}
+.btn:hover{background:#383838;box-shadow:none;transform:translateY(-1px)}
+.btn.primary{background:#e50914;border-color:#e50914;color:#fff;box-shadow:none}
+.btn.primary:hover{background:#f6121d}
+.btn.whatsapp{background:#157347;border-color:#157347;color:#fff;box-shadow:none}
+#googleFormBtn{grid-column:span 2;border:1px solid #e50914!important;border-radius:5px;background:#e50914!important;background-image:none!important;box-shadow:none!important;animation:none!important;text-shadow:none;letter-spacing:.04em}
+#googleFormBtn:hover{background:#f6121d!important;filter:none;transform:translateY(-1px)}
+.hint{text-align:left;color:#888;font-size:10px;line-height:1.6;margin-top:17px}
+.status{color:#ccc}
+.output{margin-top:20px}
+.output h2{font-size:17px}
+.output pre{background:#101010;border:1px solid #303030;border-radius:6px;color:#eee}
+.scanPanel,.googlePanel,.switchPopupCard{background:#1b1b1b;border-color:#3b3b3b;color:#f5f5f1}
+.googleSummary{background:#242424;border-color:#393939}
+.googleIcon{background:#173b2a;color:#62d996}
+.googleReady{color:#62d996}
+.switchPrompt{background:#332712;color:#f6d69c;border-color:#75521d}
+@media(max-width:900px){.heroIn{grid-template-columns:1fr minmax(240px,.8fr);gap:25px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.appNav{height:62px;padding:0 14px;gap:10px}.navBrand{font-size:11px;gap:8px}.brandMark{width:30px;height:30px}.brandSub{font-size:7px}.navTabs{gap:15px;overflow-x:auto;white-space:nowrap}.navTab{font-size:11px}.navStatus{display:none}.hero{padding:37px 17px 42px}.heroIn{grid-template-columns:1fr;gap:25px}.hero h1{font-size:43px;margin:15px 0 12px}.hero p{font-size:13px}.heroPanel{padding:17px 18px}.main{padding:27px 12px 42px}.sectionHead{align-items:flex-start;flex-direction:column;gap:12px}.formCard,.output{padding:18px 14px;border-radius:7px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 11px}.field{min-width:0}label{font-size:11px;line-height:1.35}input,select{height:48px;padding:0 9px;font-size:16px;min-width:0}.scanRow{gap:5px}.scanBtn{font-size:10px;padding:8px 6px;min-height:48px}.actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.btn{font-size:11px;padding:9px 7px;min-width:0}.actions #googleFormBtn{grid-column:1/-1}.hint{font-size:9px}.wide{grid-column:1/-1}}
+@media(max-width:360px){.navTabs{gap:10px}.navTab{font-size:10px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.heroAction,.btn{transition:none}}
 </style></head>
 <body>
-<header class="hero"><div class="heroIn"><div class="eyebrow">Activation Team · UAE</div><h1>Customer Verification Process</h1><p>Fill in the customer details and generate a ready-to-share verification form.</p></div></header>
-<main class="main"><form id="form" class="formCard" novalidate><div class="grid">
+<nav class="appNav"><div class="navBrand"><span class="brandMark">V</span><span>VERIFICATION<span class="brandSub">ACTIVATION WORKSPACE</span></span></div><div class="navTabs"><a class="navTab active" href="#overview">Overview</a><a class="navTab" href="#verification">Customer Details</a><a class="navTab" href="#share">Share & Submit</a></div><div class="navStatus"><i></i> UAE TEAM</div></nav>
+<header class="hero" id="overview"><div class="heroIn"><div class="heroCopy"><div class="eyebrow">ACTIVATION TEAM <span>•</span> UAE</div><h1>Customer<br><em>Verification.</em></h1><p>A streamlined workspace to capture customer details, verify activations and prepare submissions.</p><a class="heroAction" href="#verification">Start verification <b>↓</b></a></div><aside class="heroPanel"><div class="panelTop"><span>WORKSPACE</span><span class="liveDot">● LIVE</span></div><div class="panelTitle">Activation overview</div><div class="panelLine"><span>Customer details</span><b>01</b></div><div class="panelLine"><span>Plan & activation</span><b>02</b></div><div class="panelLine"><span>Review & submit</span><b>03</b></div><div class="panelFoot"><span class="panelIcon">✓</span> Ready when you are</div></aside></div></header>
+<main class="main"><div class="sectionHead" id="verification"><div><div class="sectionKicker">CUSTOMER WORKSPACE</div><h2>Verification details</h2><p>Complete all required fields to prepare the customer record.</p></div><span class="secureTag">● PRIVATE SESSION</span></div><form id="form" class="formCard" novalidate><div class="grid">
 <div class="field"><label for="date">Date *</label><input id="date" type="date" required></div>
 <div class="field"><label for="executive">Executive Name *</label><select id="executive" required><option value="">Select executive</option></select></div>
 <div class="field"><label for="activation">Type of Activation *</label><select id="activation" required><option value="">Select type</option><option>MNP</option><option>NEW</option><option>P2P</option><option>Home Wireless</option></select></div>
@@ -630,7 +706,7 @@ body{
 <div class="field"><label for="gift">Choose Your Gift Promotion Offer *</label><select id="gift" required><option value="">Select gift offer</option><option>Home Wireless Advance 3 Month Promo</option><option>Choose Your Gift -- 25 percent plan rental discount for 6 months</option><option>Choose Your Gift -- 30 percent plan rental discount for 6 months</option><option>Choose Your Gift -- 40 percent plan rental discount for 6 months</option><option>Choose Your Gift -- 50 percent plan rental discount for 6 months</option><option>Choose Your Gift -- 200 Flexi Minutes for 3 Months</option><option>Choose Your Gift -- 400 Local Minutes for 3 Months</option><option>Choose Your Gift -- 4000 Smiles points for 4 Months</option><option>Choose Your Gift -- 6000 Smiles points for 4 Months</option><option>Choose Your Gift -- Double Data 13GB for 3 Months</option><option>Choose Your Gift -- Double Data 20GB for 3 Months</option><option>Choose Your Gift -- Double Data 27GB for 3 Months</option><option>Choose Your Gift -- 10 GB Data for 3 Months</option><option>Choose Your Gift -- Double Data 50GB for 3 Months</option><option>No Gift Offer</option></select></div>
 <div class="field wide"><label for="email">Email Address *</label><div class="suggestWrap"><input id="email" type="email" inputmode="email" autocomplete="off" autocapitalize="none" placeholder="name@example.com" required><div id="emailList" class="suggestions" role="listbox" hidden></div></div></div>
 </div>
-<div class="actions"><button class="btn primary" type="submit">Generate Form</button><button class="btn whatsapp" id="whatsapp" type="button">Send to WhatsApp</button><button class="btn" id="emailBtn" type="button">✉ Send to My Email</button><button class="btn" id="clear" type="button">Clear All</button><button class="btn" id="googleFormBtn" type="button">✨ OPEN GOOGLE FORM ↗</button></div>
+<div class="actions" id="share"><button class="btn primary" type="submit">Generate Form</button><button class="btn whatsapp" id="whatsapp" type="button">Send to WhatsApp</button><button class="btn" id="emailBtn" type="button">✉ Send to My Email</button><button class="btn" id="clear" type="button">Clear All</button><button class="btn" id="googleFormBtn" type="button">✨ OPEN GOOGLE FORM ↗</button></div>
 <p class="hint">All details stay on this device. Nothing is stored. Sharing only happens when you choose WhatsApp or open an email draft; you decide when to send.</p><div class="status" id="status" role="status" aria-live="polite"></div><div class="googleModal" id="googleModal" hidden><section class="googlePanel" role="dialog" aria-modal="true" aria-labelledby="googleModalTitle"><div class="googleIcon">✓</div><h2 id="googleModalTitle">Your form is ready!</h2><p class="googleLead">Customer details are prepared. Review the summary before continuing to the Google Form.</p><div class="googleSummary"><div class="googleSummaryRow"><span>Customer</span><strong id="googlePreviewName">—</strong></div><div class="googleSummaryRow"><span>Plan</span><strong id="googlePreviewPlan">—</strong></div><div class="googleSummaryRow"><span>Executive</span><strong id="googlePreviewExecutive">—</strong></div><div class="googleSummaryRow"><span>Activation</span><strong id="googlePreviewActivation">—</strong></div></div><div class="googleReady" id="googlePlanStatus">Plan matched with Google Form</div><div class="googleModalActions"><button class="btn" id="googleCancel" type="button">Go Back</button><button class="btn googleContinue" id="googleContinue" type="button">Continue to Google Form ↗</button></div><p class="googleFine">The Google Form will open in a new tab. Complete the remaining fields and submit it yourself.</p></section></div></form>
 <section class="output" id="outputBox" hidden><div class="outputHead"><h2>Generated Form</h2><button class="btn" id="copy" type="button">Copy Details</button></div><pre id="output"></pre></section></main><div class="scanModal" id="scanModal" hidden><section class="scanPanel" role="dialog" aria-modal="true" aria-labelledby="scanTitle"><button class="btn scanClose" id="closeScan" type="button">Close</button><h2 id="scanTitle">Scan Emirates ID</h2><p>Place the front of the Emirates ID in the camera and keep it clear.</p><p class="scanFoot"><strong>Steps:</strong> 1. Tap <strong>Capture Card</strong>. 2. Then tap <strong>Read Details</strong> to fill the customer name and last 4 EID digits. Check the details before using them.</p><video id="scanVideo" class="scanVideo" autoplay muted playsinline></video><canvas id="scanCanvas" hidden></canvas><div class="scanActions"><button class="btn primary" id="captureId" type="button">Capture Card</button><button class="btn" id="readId" type="button" disabled>Read Details</button><button class="btn" id="choosePhoto" type="button">Take / Choose Photo</button><input id="idPhotoInput" type="file" accept="image/*" capture="environment" hidden></div><div class="scanStatus" id="scanStatus" role="status" aria-live="polite">Allow camera access to begin.</div><div class="scanResult" id="scanResult" hidden><label for="scanName">Customer Name (check and correct) *<input id="scanName" autocomplete="off"></label><label for="scanDigits">Last 4 digits of EID (check and correct) *<input id="scanDigits" inputmode="numeric" maxlength="4"></label><button class="btn primary" id="useScan" type="button">Use These Details</button></div><div class="scanFoot">Privacy: the image is processed in your browser and is not uploaded to this website. OCR may make mistakes, so check both fields against the physical card before using them.</div></section></div>
 <div class="switchPopup" id="switchPopup" hidden><section class="switchPopupCard" role="dialog" aria-modal="true" aria-labelledby="switchPopupTitle"><div class="switchPopupIcon">?</div><h2 id="switchPopupTitle">Ask the Customer</h2><p class="switchPopupQuestion">Do you have a du or Virgin number to switch to Etisalat?</p><button class="btn primary" id="switchPopupOk" type="button">OK, Got It</button></section></div><script>
