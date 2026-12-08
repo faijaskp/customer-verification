@@ -1049,6 +1049,36 @@ body{min-height:100%;overflow-x:hidden}
  #googleFormBtn{grid-column:1/-1!important}
  .hint{font-size:8px!important;margin-top:6px!important}
 }
+
+/* Compact selection controls without affecting iPhone usability */
+.formCard .field>input,
+.formCard .field>select,
+.formCard .field>.suggestWrap>input,
+.formCard .field .scanRow,
+.formCard .field .scanRow>input,
+.formCard .field .scanRow>.scanBtn{
+ height:38px!important;
+ min-height:38px!important;
+ max-height:38px!important;
+}
+.formCard .field>select{
+ padding-left:9px!important;
+ padding-right:27px!important;
+ font-size:14px!important;
+}
+@media(max-width:650px){
+ .formCard .field>input,
+ .formCard .field>select,
+ .formCard .field>.suggestWrap>input,
+ .formCard .field .scanRow,
+ .formCard .field .scanRow>input,
+ .formCard .field .scanRow>.scanBtn{
+  height:38px!important;
+  min-height:38px!important;
+  max-height:38px!important;
+ }
+ .formCard .field>select{font-size:16px!important}
+}
 </style></head>
 <body>
 <nav class="appNav"><div class="navBrand"><span>VERIFICATION<span class="brandSub">ACTIVATION WORKSPACE</span></span></div><div class="navTabs"><a class="navTab active" href="#overview">Customer Details</a><a class="navTab" href="#verification">Verification</a><a class="navTab" href="#share">Submission</a></div><div class="navStatus"><i></i> UAE TEAM</div></nav>
