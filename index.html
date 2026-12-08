@@ -963,6 +963,43 @@ html,body{background:#050505!important;color:#f5f5f5!important}
  .hero h1,.hero h1 em{font-size:25px!important}
  .navTab{font-size:10px!important}
 }
+
+/* Match dropdown typography exactly with text inputs */
+.formCard input,
+.formCard select,
+.formCard select:focus,
+.formCard select option,
+.formCard .suggestWrap input{
+ font-family:inherit!important;
+ font-size:16px!important;
+ font-style:normal!important;
+ font-weight:400!important;
+ line-height:normal!important;
+ letter-spacing:normal!important;
+ text-transform:none!important;
+ -webkit-text-size-adjust:100%!important;
+ font-variant:normal!important;
+}
+.formCard select{
+ color:#202124!important;
+ text-align:left!important;
+ padding-top:0!important;
+ padding-bottom:0!important;
+}
+.formCard select option{
+ font-family:inherit!important;
+ font-size:16px!important;
+ font-weight:400!important;
+ font-style:normal!important;
+ color:#202124!important;
+ background:#fff!important;
+}
+@media(max-width:650px){
+ .formCard input,
+ .formCard select,
+ .formCard select option,
+ .formCard .suggestWrap input{font-size:16px!important;font-family:inherit!important;font-weight:400!important}
+}
 </style></head>
 <body>
 <nav class="appNav"><div class="navBrand"><span>VERIFICATION<span class="brandSub">ACTIVATION WORKSPACE</span></span></div><div class="navTabs"><a class="navTab active" href="#overview">Customer Details</a><a class="navTab" href="#verification">Verification</a><a class="navTab" href="#share">Submission</a></div><div class="navStatus"><i></i> UAE TEAM</div></nav>
