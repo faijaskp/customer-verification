@@ -442,6 +442,176 @@ body{
  .formCard .field .scanRow>.scanBtn{font-size:11px!important;padding:0 6px!important}
 }
 
+
+/* Signature edition — bold, premium enterprise interface */
+:root{
+ --bg:#eef2f8;--card:#fff;--text:#101c32;--muted:#64738b;--line:#d8e0ec;
+ --primary:#e10600;--primaryText:#fff;--soft:#fff0ef;
+ --shadow:0 32px 90px rgba(11,25,49,.16);
+}
+body{
+ min-height:100vh;
+ background:
+  radial-gradient(ellipse at 6% 18%,rgba(37,91,180,.14),transparent 34%),
+  radial-gradient(ellipse at 95% 9%,rgba(225,6,0,.12),transparent 30%),
+  linear-gradient(145deg,#f8faff 0%,#edf1f7 55%,#f8f9fc 100%)!important;
+ font-family:Inter,"SF Pro Display",ui-sans-serif,system-ui,-apple-system,sans-serif!important;
+}
+.hero{
+ min-height:350px!important;padding:76px 24px 112px!important;
+ background:
+  radial-gradient(circle at 82% 28%,rgba(255,255,255,.12) 0 1px,transparent 2px) 0 0/24px 24px,
+  radial-gradient(ellipse at 90% -20%,rgba(225,6,0,.58),transparent 42%),
+  linear-gradient(115deg,#081326 0%,#102a50 55%,#183b70 100%)!important;
+ border:0!important;isolation:isolate;
+}
+.hero:before{
+ width:520px!important;height:520px!important;right:-110px!important;top:-290px!important;
+ background:linear-gradient(135deg,#ffffff1c,#ffffff02)!important;
+ border:1px solid #ffffff2a;box-shadow:0 0 0 34px #ffffff08,0 0 0 72px #ffffff06,0 0 0 112px #ffffff04;
+}
+.hero:after{
+ width:350px!important;height:350px!important;right:22%!important;bottom:-290px!important;
+ border:1px solid #ffffff30!important;box-shadow:0 0 0 32px #ffffff08,0 0 0 66px #ffffff05;
+}
+.heroIn{max-width:1120px!important}
+.eyebrow{
+ border:1px solid #ffffff3b!important;background:#ffffff12!important;
+ padding:9px 15px!important;border-radius:999px!important;
+ font-size:10px!important;letter-spacing:.2em!important;color:#f5f7ff!important;
+}
+.hero h1{
+ max-width:900px;font-size:clamp(38px,6.3vw,64px)!important;
+ line-height:1.02!important;letter-spacing:-.06em!important;
+ font-weight:900!important;margin:25px 0 17px!important;
+ text-shadow:0 8px 35px #0005;
+}
+.hero p{font-size:clamp(15px,2vw,18px)!important;line-height:1.65!important;color:#d5e1f5!important;max-width:680px}
+.main{max-width:1180px!important;padding:0 24px 76px!important;margin-top:-58px!important}
+.formCard,.output{
+ position:relative!important;overflow:visible!important;
+ background:linear-gradient(160deg,#fff 0%,#fcfdff 100%)!important;
+ border:1px solid #ffffff!important;border-radius:30px!important;
+ padding:clamp(26px,4vw,46px)!important;
+ box-shadow:0 38px 100px rgba(14,30,56,.17),0 4px 14px rgba(14,30,56,.04)!important;
+}
+.formCard:before{
+ content:"";position:absolute;top:0;left:34px;right:34px;height:6px;
+ border-radius:0 0 10px 10px;
+ background:linear-gradient(90deg,#e10600 0%,#ff765b 35%,#193d72 75%,#e10600 100%)!important;
+}
+.formCard:after{
+ content:"CUSTOMER DETAILS";display:block;
+ color:#8b96a9;font-size:10px;font-weight:900;letter-spacing:.22em;
+ padding:0 0 23px;margin:0 0 25px;border-bottom:1px solid #e9edf3;
+}
+.formCard .grid{
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:26px 22px!important;
+}
+.formCard .field{min-width:0!important}
+.formCard .field>label{
+ color:#3c4a61!important;font-size:11px!important;font-weight:850!important;
+ letter-spacing:.09em!important;text-transform:uppercase!important;
+ margin:0 0 10px!important;line-height:1.35!important;
+}
+.formCard input,.formCard select{
+ background:#f7f9fc!important;color:#132039!important;
+ border:1.5px solid #dce3ed!important;border-radius:15px!important;
+ font-family:inherit!important;font-weight:550!important;
+ box-shadow:inset 0 1px 2px rgba(12,29,54,.025)!important;
+}
+.formCard .field>input,.formCard .field>select,.formCard .field>.suggestWrap>input{
+ height:58px!important;min-height:58px!important;max-height:58px!important;
+ padding:0 16px!important;font-size:15px!important;
+}
+.formCard input::placeholder{color:#9aa5b6!important;font-weight:400!important}
+.formCard input:focus,.formCard select:focus{
+ background:#fff!important;border-color:#e10600!important;
+ box-shadow:0 0 0 4px rgba(225,6,0,.10),0 8px 20px rgba(18,31,52,.06)!important;
+}
+.formCard .field select{padding-right:38px!important}
+.formCard .field .scanRow{height:58px!important;gap:9px!important}
+.formCard .field .scanRow>input{height:58px!important;max-height:58px!important}
+.formCard .field .scanRow>.scanBtn{
+ height:58px!important;min-height:58px!important;max-height:58px!important;
+ border-radius:14px!important;background:#152b4b!important;color:#fff!important;
+ border:1px solid #152b4b!important;font-size:12px!important;font-weight:850!important;
+}
+.formCard .scanNote{font-size:11px!important;color:#8a96a8!important;margin-top:8px!important}
+.formCard .selected{font-size:12px!important;font-weight:750!important;color:#c51a16!important}
+.formCard .suggestions{
+ border:1px solid #e0e6ef!important;border-radius:16px!important;
+ box-shadow:0 22px 50px rgba(11,25,49,.18)!important;padding:7px!important;
+}
+.formCard .suggestion{padding:12px!important;border-radius:10px!important}
+.formCard .suggestion:hover{background:#fff0ef!important}
+.actions{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:13px!important;margin-top:38px!important;padding-top:29px!important;
+ border-top:1px solid #e8edf4!important;
+}
+.actions .btn{
+ min-height:60px!important;border-radius:16px!important;
+ font-size:13px!important;font-weight:850!important;letter-spacing:.015em!important;
+ box-shadow:0 8px 20px rgba(15,31,55,.08)!important;
+}
+.actions .primary{
+ background:linear-gradient(135deg,#f01c16,#c90000)!important;
+ border:1px solid #d90c07!important;color:#fff!important;
+ box-shadow:0 12px 26px rgba(225,6,0,.23)!important;
+}
+.actions .whatsapp{
+ background:linear-gradient(135deg,#18b875,#087b4c)!important;
+ border:1px solid #0c985c!important;color:#fff!important;
+}
+#googleFormBtn{
+ grid-column:span 2!important;
+ background:linear-gradient(110deg,#970008,#e10600 52%,#f44c38)!important;
+ border:1px solid #ff817b!important;border-radius:16px!important;
+ color:#fff!important;letter-spacing:.09em!important;
+ box-shadow:0 12px 28px rgba(225,6,0,.25)!important;
+}
+#clear{background:#fff8f7!important;color:#bf2520!important;border-color:#f0cecb!important}
+.actions .btn:hover{transform:translateY(-3px)!important;filter:brightness(1.04)!important}
+.hint{margin-top:25px!important;font-size:11px!important;line-height:1.8!important;color:#8792a4!important}
+.output{margin-top:28px!important}
+.outputHead h2{font-size:24px!important;font-weight:900!important;letter-spacing:-.03em}
+.output pre{border:1px solid #e3e9f1!important;border-radius:15px!important;background:#f5f7fb!important}
+.googlePanel,.scanPanel,.switchPopupCard{border-radius:26px!important}
+@media(max-width:900px){
+ .formCard .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px 14px!important}
+}
+@media(max-width:650px){
+ .hero{min-height:285px!important;padding:48px 19px 84px!important}
+ .hero h1{font-size:38px!important;line-height:1.05!important;margin:20px 0 12px!important}
+ .hero p{font-size:14px!important}
+ .main{padding:0 12px 44px!important;margin-top:-40px!important}
+ .formCard,.output{padding:26px 16px!important;border-radius:23px!important}
+ .formCard:before{left:20px;right:20px}
+ .formCard:after{font-size:9px;padding-bottom:18px;margin-bottom:21px}
+ .formCard .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px 10px!important}
+ .formCard .field>label{font-size:9px!important;letter-spacing:.055em!important;min-height:26px;line-height:1.3!important;margin-bottom:8px!important}
+ .formCard .field>input,.formCard .field>select,.formCard .field>.suggestWrap>input{
+  height:50px!important;min-height:50px!important;max-height:50px!important;
+  font-size:16px!important;padding:0 10px!important;border-radius:12px!important;
+ }
+ .formCard .field select{padding-right:26px!important}
+ .formCard .field .scanRow{height:50px!important;gap:6px!important}
+ .formCard .field .scanRow>input{height:50px!important;max-height:50px!important;font-size:16px!important}
+ .formCard .field .scanRow>.scanBtn{height:50px!important;min-height:50px!important;max-height:50px!important;padding:0 8px!important;font-size:11px!important}
+ .actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:27px!important;padding-top:22px!important}
+ .actions .btn{min-height:54px!important;font-size:12px!important;padding:10px 7px!important;border-radius:13px!important}
+ #googleFormBtn{grid-column:span 2!important}
+}
+@media(max-width:370px){
+ .hero h1{font-size:32px!important}
+ .formCard,.output{padding:22px 12px!important}
+ .formCard .grid{gap:18px 8px!important}
+ .formCard .field>label{font-size:8px!important}
+ .formCard .field>input,.formCard .field>select,.formCard .field>.suggestWrap>input{font-size:15px!important}
+}
+
 </style></head>
 <body>
 <header class="hero"><div class="heroIn"><div class="eyebrow">Activation Team · UAE</div><h1>Customer Verification Process</h1><p>Fill in the customer details and generate a ready-to-share verification form.</p></div></header>
